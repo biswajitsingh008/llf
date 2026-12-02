@@ -108,6 +108,12 @@ function applyStatus(s){ // Standby: this machine's readings are greyed out, loc
 function setMail(){const x=E.find(r=>r[0]==$('#by').value);$('#mail').value=x?x[1]:''}
 function save(){H.forEach(i=>{if(i!='code')D.h[i]=$('#'+i).value});delete D.h.code; // the personal code is never stored in the draft
  D.v={};document.querySelectorAll('[data-k]').forEach(i=>i.value&&(D.v[i.dataset.k]=i.value));LS.draft=JSON.stringify(D);$('#st').textContent=tx('draft')+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+// round check: the time of each first reading and one GPS point per equipment are sent with the checklist, so the sheet can tell a real round from a checklist filled in one place
+function trk(ev){const t=ev.target;if(!ev.isTrusted||!t.dataset||!t.dataset.k||D.rep||t.value==='')return;const k=t.dataset.k,e=k.split('|')[0];D.ts=D.ts||{};D.gp=D.gp||{};
+ if(!D.ts[k])D.ts[k]=Date.now();if(!D.t0)D.t0=Date.now();
+ if(!D.gp[e]&&navigator.geolocation){D.gp[e]=null;navigator.geolocation.getCurrentPosition(p=>{D.gp[e]=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()];try{LS.draft=JSON.stringify(D)}catch(x){}},()=>{delete D.gp[e]},{enableHighAccuracy:true,maximumAge:20000,timeout:12000})}
+ try{LS.draft=JSON.stringify(D)}catch(x){}}
+document.addEventListener('input',trk);document.addEventListener('change',trk);
 function init(){
  $('#loc').innerHTML=[...new Set(M.map(r=>r[0]))].map(l=>`<option>${l}`).join('');
  $('#by').innerHTML='<option value="">'+tx('sel_name')+E.map(r=>`<option>${r[0]}`).join('');
@@ -139,10 +145,10 @@ function confirmBad(bd){ // "3 readings are out of range, submit anyway?" - show
 }
 function doSubmit(){
  const eqs=new Set([...document.querySelectorAll('.card>b')].map(b=>b.textContent)),ph={};Object.keys(PH).forEach(k=>{if(eqs.has(k))ph[k]=PH[k]});
- const it={id:crypto.randomUUID(),...D.h,code:$('#code').value,vals:D.v};if(Object.keys(ph).length)it.photos=ph;if(D.rep)it.replaces=D.rep;
+ const it={id:crypto.randomUUID(),...D.h,code:$('#code').value,vals:D.v};if(!D.rep){it.ts={};Object.keys(D.ts||{}).forEach(k=>{if(D.v[k]!==undefined)it.ts[k]=D.ts[k]});it.gp={};Object.keys(D.gp||{}).forEach(e=>{if(D.gp[e])it.gp[e]=D.gp[e]});it.t0=D.t0||0;it.t1=Date.now()}if(Object.keys(ph).length)it.photos=ph;if(D.rep)it.replaces=D.rep;
  const Q=JSON.parse(LS.queue||'[]');Q.push(it);let dropped=false;
  try{LS.queue=JSON.stringify(Q)}catch(x){if(!it.photos)return alert(tx('storage'));delete it.photos;dropped=true;try{LS.queue=JSON.stringify(Q)}catch(y){return alert(tx('storage'))}}
- $('#code').value='';D.v={};delete D.rep;$('#rb').style.display='none';PH={};savePH();LS.draft=JSON.stringify(D);render();sync();
+ $('#code').value='';D.v={};D.ts={};D.gp={};D.t0=0;delete D.rep;$('#rb').style.display='none';PH={};savePH();LS.draft=JSON.stringify(D);render();sync();
  note((dropped?tx('photos_big'):'')+tx('wait_sent'));
 }
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -194,7 +200,7 @@ async function wlist(){
  $('#wrep').innerHTML='';wmsg(tx('loading'));
  const r=await api({action:'list'});if(!r.ok){$('#wlist').innerHTML='';return wmsg(r.err)}
  wmsg(r.items.length?'':tx('none_wait'));
- $('#wlist').innerHTML=r.items.map(x=>`<div class="card item" data-id="${esc(x.id)}"><b>${esc(x.loc)} &middot; ${esc(x.date)} &middot; ${tx('shift_w')}${esc(x.shift)}</b><div style="font-size:13px">${tx('checked_by')}${esc(x.by)}${x.ver?' &middot; '+tx('verified_by')+esc(x.ver):''}</div>${x.reason?'<div style="font-size:13px;color:#ffd27a">'+tx('returned')+(x.retBy?tx('ret_by').replace('{n}',esc(x.retBy)):'')+': '+esc(x.reason)+'</div>':''}<div style="font-size:12px;color:${x.flags?'#ff8a8a':'#8fe3a0'}">${x.flags?x.flags+tx('flags_n'):tx('all_normal')}</div></div>`).join('')
+ $('#wlist').innerHTML=r.items.map(x=>`<div class="card item" data-id="${esc(x.id)}"><b>${esc(x.loc)} &middot; ${esc(x.date)} &middot; ${tx('shift_w')}${esc(x.shift)}</b><div style="font-size:13px">${tx('checked_by')}${esc(x.by)}${x.ver?' &middot; '+tx('verified_by')+esc(x.ver):''}</div>${x.chk&&x.chk[0]=='⚠'?'<div style="font-size:13px;color:#ff8a80">'+esc(x.chk)+'</div>':''}${x.reason?'<div style="font-size:13px;color:#ffd27a">'+tx('returned')+(x.retBy?tx('ret_by').replace('{n}',esc(x.retBy)):'')+': '+esc(x.reason)+'</div>':''}<div style="font-size:12px;color:${x.flags?'#ff8a8a':'#8fe3a0'}">${x.flags?x.flags+tx('flags_n'):tx('all_normal')}</div></div>`).join('')
 }
 $('#wl').onclick=wlist;
 $('#wlist').onclick=e=>{const c=e.target.closest('.item');if(c)wopen(c.dataset.id)};
@@ -204,7 +210,7 @@ async function wopen(id){
  $('#wlist').innerHTML='';
  $('#wrep').innerHTML=`<div class=bar><div class=w><b style="font-size:17px">${esc(m.loc)} &middot; ${esc(m.date)} &middot; ${tx('shift_w')}${esc(m.shift)}</b><div style="font-size:13px">${tx('checked_by')}${esc(m.by)}${m.ver?' &middot; '+tx('verified_by')+esc(m.ver)+' ('+esc(m.verAt)+')':''}</div></div></div>`
  +Object.entries(g).map(([e,fs])=>`<div class="card rp"><b>${esc(e)}</b><table>`+fs.map(x=>`<tr class="${x[4]?'f':''}"><td>${esc(x[1])}</td><td><b>${esc(x[2])}</b> ${esc(x[5])}</td><td>${x[3]?'OP '+esc(String(x[3]).replace(/\s*-\s*/,'-')):''}</td><td>${esc(x[4])}</td></tr>`).join('')+`</table>${rem[e]?'<div style="color:#ff8a8a;margin-top:4px"><b>'+tx('remark_w')+'</b> '+esc(rem[e])+'</div>':''}</div>`).join('')
- +(r.photos&&r.photos.length?`<div class="card rp"><b>${tx('photos_chk')}</b>`+r.photos.map(x=>`<div style="margin-top:8px">${esc(x.e)}<br><img src="${esc(x.d)}" style="max-width:100%;border-radius:4px"></div>`).join('')+'</div>':'')
+ +(r.meta&&r.meta.chk?`<div class="card rp" style="color:${r.meta.chk[0]=='⚠'?'#ff8a80':'#b7d9a8'}"><b>Round check</b><div style="font-size:13px">${esc(r.meta.chk)}</div></div>`:'')+(r.photos&&r.photos.length?`<div class="card rp"><b>${tx('photos_chk')}</b>`+r.photos.map(x=>`<div style="margin-top:8px">${esc(x.e)}<br><img src="${esc(x.d)}" style="max-width:100%;border-radius:4px"></div>`).join('')+'</div>':'')
  +(WS=='fix'?`<div class=bar><div class=w style="color:#ffd27a"><b>${tx('returned')}${m.retBy?tx('ret_by').replace('{n}',esc(m.retBy)):''}:</b> ${esc(m.reason)}</div><button id=wback class=w style="background:#444;color:#fff">${tx('back_list')}</button><button id=wfix class=w>${tx('fix_resub')}</button></div>`
  :`<div class=bar><div class=w><label>${tx('ret_label')}</label><input id=wrs maxlength=300 placeholder="${tx('ret_ph')}"></div><button id=wret class=w style="background:#7a2d2d;color:#fff">${tx('ret_btn')}</button><button id=wback class=w style="background:#444;color:#fff">${tx('back_list')}</button><button id=wsign class=w>${tx(WS=='verify'?'read_ver':'read_app')}</button></div>`);
  window.scrollTo(0,0);
