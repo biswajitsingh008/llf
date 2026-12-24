@@ -285,8 +285,8 @@ function drawLine(r,title,loc,opt){
   fN=cross!=null&&cross>0&&cross<=120?Math.ceil(cross*1.15)+2:Math.max(6,Math.ceil(nN/3));fN=Math.min(fN,Math.max(nN,12));
   if(cross!=null&&cross>fN)cross=null}
  const tot=nN+fN,fEnd=fN?fit(tot-1):null;
- let mn=Math.min(...vals,hasLo?lo:Infinity,fN?fEnd-sdR:Infinity,opt.band?bandLo:Infinity),mx=Math.max(...vals,hi!=null?hi:-Infinity,fN?fEnd+sdR:-Infinity,opt.band?bandHi:-Infinity);if(mn==mx){mn-=1;mx+=1}const nz=nice(mn,mx,4);mn=nz.a;mx=nz.b;
- const W=Math.max(300,out.clientWidth-40),Ht=240,L=44,R=16,Tp=14,B=34;
+ let mn=Math.min(...vals,hasLo?lo:Infinity,fN?fEnd-sdR:Infinity,opt.band?bandLo:Infinity),mx=Math.max(...vals,hi!=null?hi:-Infinity,fN?fEnd+sdR:-Infinity,opt.band?bandHi:-Infinity);if(mn==mx){mn-=1;mx+=1}const nz=nice(mn,mx,7);mn=nz.a;mx=nz.b;
+ const W=Math.max(300,out.clientWidth-40),Ht=340,L=44,R=16,Tp=14,B=34;
  const X=i=>tot==1?L+(W-L-R)/2:L+i*(W-L-R)/(tot-1),Y=v=>Tp+(1-(v-mn)/(mx-mn))*(Ht-Tp-B),bad=v=>(lo!=null&&v<lo)||(hi!=null&&v>hi),odd=v=>opt.band&&(v<bandLo||v>bandHi);
  const ch=[['Latest',f(vals[nN-1])+u,0],['Highest',f(Math.max(...vals))+u,0],['Lowest',f(Math.min(...vals))+u,0],['Average',f(av0)+u,0],['Trend',dir==0?'► Steady':(dir>0?'▲ Rising ':'▼ Falling ')+(dir?(chg>0?'+':'−')+f(Math.abs(chg))+u:''),dir>0&&hi!=null]];
  if(opt.fc&&nN>=4)ch.push(['Forecast',cross==null?'No limit reached':cross==0?'Already past '+crossWhat.toLowerCase():crossWhat+' in ~'+Math.max(1,Math.round(cross/ppd))+' days',cross!=null,cross!=null?'#ff7b7b':'#5ee6a8']);
@@ -337,10 +337,10 @@ function drawMulti(title,sub,S,xl,r0,unit,extraChips){
  const out=$('#tout');out.textContent='';const {c,tip}=card(title,sub);out.append(c);const N=xl.length,u=unit?' '+unit:'',f=fmt;
  if(!N||!S.length){c.append(document.createTextNode(tx('tr_none')));return}
  const rg=rng(r0),lo=rg?rg[0]:null,hi=rg?rg[1]:null,hasLo=lo!=null&&isFinite(lo),bad=v=>v!=null&&((hasLo&&v<lo)||(hi!=null&&v>hi));
- const all=S.flatMap(s=>s.v.filter(v=>v!=null));let mn=Math.min(...all,hasLo?lo:Infinity),mx=Math.max(...all,hi!=null?hi:-Infinity);if(mn==mx){mn-=1;mx+=1}const nz=nice(mn,mx,4);mn=nz.a;mx=nz.b;
+ const all=S.flatMap(s=>s.v.filter(v=>v!=null));let mn=Math.min(...all,hasLo?lo:Infinity),mx=Math.max(...all,hi!=null?hi:-Infinity);if(mn==mx){mn-=1;mx+=1}const nz=nice(mn,mx,7);mn=nz.a;mx=nz.b;
  const avg=s=>{const a=s.v.filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
  chipRow(c,S.map(s=>[s.n+' average',avg(s)==null?'–':f(avg(s))+u,0,s.c]).concat(extraChips||[]).concat([['Out of range',all.filter(bad).length+' / '+all.length,all.some(bad)]]));
- const W=Math.max(300,out.clientWidth-40),Ht=250,L=44,R=16,Tp=14,B=34,X=i=>N==1?L+(W-L-R)/2:L+i*(W-L-R)/(N-1),Y=v=>Tp+(1-(v-mn)/(mx-mn))*(Ht-Tp-B);
+ const W=Math.max(300,out.clientWidth-40),Ht=340,L=44,R=16,Tp=14,B=34,X=i=>N==1?L+(W-L-R)/2:L+i*(W-L-R)/(N-1),Y=v=>Tp+(1-(v-mn)/(mx-mn))*(Ht-Tp-B);
  const svg=el('svg',{viewBox:`0 0 ${W} ${Ht}`,role:'img','aria-label':title});{const df=el('defs',{}),fb=el('filter',{id:'mb',x:'-5%',y:'-20%',width:'110%',height:'140%'});fb.append(el('feGaussianBlur',{stdDeviation:3.5}));df.append(fb);svg.append(df)}const dp=Math.max(0,-Math.floor(Math.log10(nz.st)+1e-9));
  for(let v=mn,k=0;v<=mx+nz.st/2;v+=nz.st,k++){const y=Y(v);svg.append(el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:k?'var(--gr)':'var(--ba)','stroke-width':1}),el('text',{x:L-6,y:y+4,'text-anchor':'end'},v.toFixed(dp)))}
  if(hi!=null){const a=Y(hi);svg.append(el('rect',{x:L,y:Tp,width:W-L-R,height:Math.max(0,a-Tp),fill:'#d03b3b','fill-opacity':.10}),el('line',{x1:L,x2:W-R,y1:a,y2:a,stroke:'#ff4d4d','stroke-width':1.6,'stroke-dasharray':'2 5','stroke-linecap':'round'}),el('text',{x:L+6,y:a-5<Tp+8?a+13:a-5,style:'fill:#ff7b7b;font-weight:700'},'MAX '+f(hi)+u))}
