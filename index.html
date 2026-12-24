@@ -31,7 +31,7 @@ button{background:var(--acc);color:#111;border:0;padding:14px;font-weight:700}
 .viz svg{display:block;width:100%;touch-action:pan-y}.viz text{fill:var(--mu);font-size:11px;font-family:inherit}.viz text.v{fill:var(--tp);font-weight:600;paint-order:stroke;stroke:var(--s1);stroke-width:3px}.viz text.l{fill:var(--ts)}
 .viz details{margin-top:8px;font-size:12px;color:var(--ts)}.viz summary{cursor:pointer;padding:6px 0}.viz table{width:100%;border-collapse:collapse}.viz td,.viz th{padding:3px 4px;border-top:1px solid var(--gr);text-align:left}.viz td.b{color:#ff8a8a;font-weight:600}
 .tip{position:absolute;display:none;pointer-events:none;background:#0b0b0b;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:6px 8px;font-size:12px;color:var(--ts);z-index:3;white-space:nowrap}.tip b{color:var(--tp);font-size:14px}.tip i{display:inline-block;width:12px;height:2px;background:var(--c1);vertical-align:middle;margin-right:6px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.wt{background:#242421;border:1px solid rgba(245,179,1,.22);border-radius:8px;padding:8px}.wt.r{border-color:rgba(255,90,90,.6);background:#2a1f1f}.wn{font-size:12px;color:var(--ts)}.wv{font-size:17px;font-weight:700}.wt svg{height:46px;margin:4px 0}.wm{font-size:11px;color:var(--mu)}.wt.r .wm{color:#ff9a9a}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin-top:6px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.chip{flex:1 1 70px;background:#242421;border:1px solid rgba(245,179,1,.25);border-radius:8px;padding:5px 8px;min-width:70px}.chip span{display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.chip b{font-size:15px;color:var(--tp)}.chip.r{border-color:rgba(255,90,90,.55)}.chip.r b{color:#ff7b7b}.viz polyline.ln{filter:drop-shadow(0 0 4px rgba(245,179,1,.55))}
+.wr{background:#242421;border:1px solid rgba(245,179,1,.22);border-radius:8px;padding:9px 11px;margin-top:8px}.wr.r{border-color:rgba(255,90,90,.6);background:#2a1f1f}.wh{display:flex;justify-content:space-between;gap:8px;font-size:15px}.wh .wn{color:var(--tp);font-size:14px}.wb{position:relative;height:12px;background:#1a1a19;border-radius:6px;margin:8px 0 5px}.wb i{position:absolute;top:0;height:100%;display:block}.wz{background:rgba(94,230,168,.35);border-radius:6px}.wm2{background:#f5b301;top:3px!important;height:6px!important;border-radius:3px}.wd{width:14px;height:14px!important;top:-1px!important;margin-left:-7px;border-radius:50%;background:#fff;border:2px solid #1a1a19}.wd.b{background:#ff4d4d}.wc{font-size:11px;color:var(--mu)}.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.wt{background:#242421;border:1px solid rgba(245,179,1,.22);border-radius:8px;padding:8px}.wt.r{border-color:rgba(255,90,90,.6);background:#2a1f1f}.wn{font-size:12px;color:var(--ts)}.wv{font-size:17px;font-weight:700}.wt svg{height:46px;margin:4px 0}.wm{font-size:11px;color:var(--mu)}.wt.r .wm{color:#ff9a9a}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin-top:6px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.chip{flex:1 1 70px;background:#242421;border:1px solid rgba(245,179,1,.25);border-radius:8px;padding:5px 8px;min-width:70px}.chip span{display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.chip b{font-size:15px;color:var(--tp)}.chip.r{border-color:rgba(255,90,90,.55)}.chip.r b{color:#ff7b7b}.viz polyline.ln{filter:drop-shadow(0 0 4px rgba(245,179,1,.55))}
 .lr{font-size:11px;color:#cfc7a8;margin-top:2px}.lr.w{color:#ffb74d;font-weight:700}.x10{box-shadow:0 0 0 2px #ffb74d;border-color:#ffb74d!important}.prev{border-left-color:#ffb74d}.prev .pf{font-size:13px;margin-top:4px}
 </style></head><body>
 <header><b data-i=title>LLF Checklist</b><button id=lg type=button></button><span id=st></span></header>
@@ -65,7 +65,7 @@ button{background:var(--acc);color:#111;border:0;padding:14px;font-weight:700}
 <div><label data-i=tr_equip>Equipment</label><select id=te></select></div>
 <div class=w><label data-i=tr_read>Reading</label><select id=tf></select></div>
 <div class=w><label data-i=tr_month>Month</label><input id=tm type=month></div>
-<div class=w><label>View</label><select id=tv><option value=fc>Trend + forecast<option value=band>Trend + usual-range band<option value=shift>Compare shifts (A · B · C)<option value=phase>Compare phases (R · Y · B)<option value=wall>All readings of this machine</select></div>
+<div class=w><label>View</label><select id=tv><option value=trend>Trend<option value=band>Trend + usual-range band<option value=shift>Compare shifts (A · B · C)<option value=phase>Compare phases (R · Y · B)<option value=wall>All readings of this machine</select></div>
 <button id=ts class=w data-i=tr_show>Show trend of this reading</button>
 <button id=tg class=w data-i=tr_flag>Most flagged items</button></div>
 <div id=tmsg style="display:none;margin:8px;background:#161616;border:2px solid var(--acc);border-radius:8px;padding:14px;text-align:center;font-weight:600"></div>
@@ -255,7 +255,7 @@ $('#ts').onclick=async()=>{const v=$('#tv').value,loc=$('#tl').value,eq=$('#te')
  if(v=='phase'){const r=await tapi({action:'multi',loc,equip:eq,fields:['R','Y','B'],month:mo});if(r.ok){if(!Object.keys(r.series).length){tmsg('This machine has no R, Y, B readings. Choose another machine.');return}drawPhases(r,eq,loc)}return}
  if(v=='wall'){const fs=[...$('#tf').options].map(o=>o.value),r=await tapi({action:'multi',loc,equip:eq,fields:fs,month:mo});if(r.ok)drawWall(r,eq,loc);return}
  const r=await tapi({action:'series',loc,equip:eq,field:fl,month:mo});if(!r.ok)return;const ti=eq+' · '+fl;
- if(v=='shift')drawShifts(r,ti,loc);else drawLine(r,ti,loc,{fc:v=='fc',band:v=='band'})};
+ if(v=='shift')drawShifts(r,ti,loc);else drawLine(r,ti,loc,{band:v=='band'})};
 $('#tg').onclick=async()=>{const r=await tapi({action:'flags',loc:$('#tl').value,month:$('#tm').value});if(r.ok)drawBars(r,$('#tl').value)};
 const NS='http://www.w3.org/2000/svg',el=(n,a,t)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;return x};
 function card(title,sub){const c=document.createElement('div');c.className='viz';const h=document.createElement('h3');h.textContent=title;const u=document.createElement('div');u.className='sub';u.textContent=sub;const tip=document.createElement('div');tip.className='tip';c.append(h,u);return{c,tip}}
@@ -362,24 +362,25 @@ function drawPhases(res,equip,loc){
  let lastSp='–',spR=0;for(let i=keys.length-1;i>=0;i--){const a=S.map(s=>s.v[i]).filter(v=>v!=null);if(a.length==S.length&&S.length>1){const mean=a.reduce((x,y)=>x+y,0)/a.length;spR=mean?(Math.max(...a)-Math.min(...a))/mean*100:0;lastSp=spR.toFixed(1)+'%';break}}
  drawMulti(equip+' · compare phases R · Y · B ('+loc+')',(res.month?res.month+': ':'')+keys.length+' checklists, one line per phase',S,keys.map(q=>q.slice(5).replace('|',' ')),rs?rs.range:'',rs?rs.unit:'',[['Latest imbalance',lastSp,spR>10]]);
 }
-// ---- all numeric readings of one machine: a small graph for each
+// ---- all numeric readings of one machine: one full-width row per reading (no small graphs)
 function drawWall(res,equip,loc){
  const out=$('#tout');out.textContent='';const names=Object.keys(res.series).filter(k=>res.series[k].points.length);
- const {c}=card(equip+' · all readings ('+loc+')',(res.month?res.month+': ':'')+names.length+' readings, latest value and trend of each');out.append(c);
+ const {c}=card(equip+' · all readings ('+loc+')',(res.month?res.month+': ':'')+names.length+' readings. Bar = allowed range, yellow part = where the month went, dot = latest');out.append(c);
  if(!names.length){c.append(document.createTextNode(tx('tr_none')));return}
- const g=document.createElement('div');g.className='wall';
- names.forEach(k=>{const s=res.series[k],P=s.points,v=P.map(x=>+x[2]),n=v.length,rg=rng(s.range),lo=rg?rg[0]:null,hi=rg?rg[1]:null,hasLo=lo!=null&&isFinite(lo),u=s.unit?' '+s.unit:'';
-  const bad=x=>(hasLo&&x<lo)||(hi!=null&&x>hi),nb=v.filter(bad).length,av=v.reduce((a,b)=>a+b,0)/n,mI=(n-1)/2;let a1=0,a2=0;v.forEach((y,i)=>{a1+=(i-mI)*(y-av);a2+=(i-mI)**2});const sl=a2?a1/a2:0,chg=sl*(n-1),span=(hi!=null&&hasLo?hi-lo:(Math.max(...v)-Math.min(...v))||1),dir=n<3||Math.abs(chg)<.04*span?0:chg>0?1:-1;
-  let mn=Math.min(...v,hasLo?lo:Infinity),mx=Math.max(...v,hi!=null?hi:-Infinity);if(mn==mx){mn-=1;mx+=1}
-  const w=150,h=46,X=i=>n==1?w/2:2+i*(w-4)/(n-1),Y=y=>4+(1-(y-mn)/(mx-mn))*(h-8),sv=el('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
-  if(hi!=null)sv.append(el('line',{x1:0,x2:w,y1:Y(hi),y2:Y(hi),stroke:'#ff4d4d','stroke-width':1,'stroke-dasharray':'2 3'}));if(hasLo&&lo>mn)sv.append(el('line',{x1:0,x2:w,y1:Y(lo),y2:Y(lo),stroke:'#ff9a4d','stroke-width':1,'stroke-dasharray':'2 3'}));
-  const pts=v.map((y,i)=>X(i)+','+Y(y)).join(' ');if(n>1)sv.append(el('polygon',{points:X(0)+','+h+' '+pts+' '+X(n-1)+','+h,fill:'#f5b301','fill-opacity':.16}),el('polyline',{points:pts,fill:'none',stroke:'#f5b301','stroke-width':1.8,'stroke-linejoin':'round','vector-effect':'non-scaling-stroke'}));
-  sv.append(el('circle',{cx:X(n-1),cy:Y(v[n-1]),r:3,fill:bad(v[n-1])?'#ff4d4d':'#f5b301',stroke:'#fff','stroke-width':1}));
-  const t=document.createElement('div');t.className='wt'+(nb?' r':'');const nm=document.createElement('div');nm.className='wn';nm.textContent=k;const vl=document.createElement('div');vl.className='wv';vl.textContent=fmt(v[n-1])+u;
-  const ar=document.createElement('span');ar.className='wa';ar.textContent=dir>0?'▲':dir<0?'▼':'►';ar.style.color=dir>0&&hi!=null?'#ff9a4d':dir<0?'#5ee6a8':'#898781';vl.append(' ',ar);
-  const nt=document.createElement('div');nt.className='wm';nt.textContent=nb?nb+' of '+n+' out of range':'all '+n+' in range';
-  t.append(nm,vl,sv,nt);g.append(t)});
- c.append(g);legendRow(c,[['#ff4d4d','Max limit'],['#ff9a4d','Min limit'],['#f5b301','Reading over the month'],['#898781','▲ rising  ▼ falling  ► steady']]);
+ const rows=names.map(k=>{const s=res.series[k],v=s.points.map(x=>+x[2]),n=v.length,rg=rng(s.range),lo=rg?rg[0]:null,hi=rg?rg[1]:null,hasLo=lo!=null&&isFinite(lo),bad=x=>(hasLo&&x<lo)||(hi!=null&&x>hi),av=v.reduce((a,b)=>a+b,0)/n,mI=(n-1)/2;let a1=0,a2=0;v.forEach((y,i)=>{a1+=(i-mI)*(y-av);a2+=(i-mI)**2});
+  const chg=(a2?a1/a2:0)*(n-1),span=(hi!=null&&hasLo?hi-lo:(Math.max(...v)-Math.min(...v))||1),dir=n<3||Math.abs(chg)<.04*span?0:chg>0?1:-1;
+  return {k,s,v,n,lo,hi,hasLo,nb:v.filter(bad).length,dir,last:v[n-1],bad:bad(v[n-1]),u:s.unit?' '+s.unit:''}});
+ rows.sort((a,b)=>(b.nb>0)-(a.nb>0)||b.nb-a.nb);
+ rows.forEach(r=>{let mn=Math.min(...r.v,r.hasLo?r.lo:Infinity),mx=Math.max(...r.v,r.hi!=null?r.hi:-Infinity);const pad=(mx-mn||1)*.08;mn-=pad;mx+=pad;const P=x=>((x-mn)/(mx-mn)*100).toFixed(2)+'%';
+  const d=document.createElement('div');d.className='wr'+(r.nb?' r':'');
+  const h=document.createElement('div');h.className='wh';const nm=document.createElement('span');nm.className='wn';nm.textContent=r.k;const vl=document.createElement('b');vl.textContent=fmt(r.last)+r.u+' '+(r.dir>0?'▲':r.dir<0?'▼':'►');vl.style.color=r.bad?'#ff7b7b':r.dir>0&&r.hi!=null?'#ff9a4d':'#f0efec';h.append(nm,vl);
+  const bar=document.createElement('div');bar.className='wb';
+  const zl=r.hasLo?Math.max(r.lo,mn):mn,zh=r.hi!=null?Math.min(r.hi,mx):mx,z=document.createElement('i');z.className='wz';z.style.left=P(zl);z.style.width=(parseFloat(P(zh))-parseFloat(P(zl)))+'%';
+  const m=document.createElement('i');m.className='wm2';m.style.left=P(Math.min(...r.v));m.style.width=Math.max(1,parseFloat(P(Math.max(...r.v)))-parseFloat(P(Math.min(...r.v))))+'%';
+  const dt=document.createElement('i');dt.className='wd'+(r.bad?' b':'');dt.style.left=P(r.last);bar.append(z,m,dt);
+  const cp=document.createElement('div');cp.className='wc';cp.textContent=(r.hasLo||r.hi!=null?'Allowed '+(r.hasLo?fmt(r.lo):'')+'–'+(r.hi!=null?fmt(r.hi):'')+r.u+' · ':'')+'month '+fmt(Math.min(...r.v))+'–'+fmt(Math.max(...r.v))+' · '+(r.nb?r.nb+' of '+r.n+' out of range':'all '+r.n+' in range');if(r.nb)cp.style.color='#ff9a9a';
+  d.append(h,bar,cp);c.append(d)});
+ legendRow(c,[['#5ee6a8','Allowed range'],['#f5b301','Month low to high'],['#ffffff','Latest'],['#898781','▲ rising  ▼ falling  ► steady']]);
 }
 function drawBars(r,loc){
  const out=$('#tout');out.textContent='';const T=r.top;
